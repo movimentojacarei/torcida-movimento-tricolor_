@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Torcida Movimento Tricolor</title>
+  <link rel="icon" href="logo.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body{font-family:Inter,system-ui,sans-serif;margin:0;background:#fafafa;color:#111}
+    header{background:#e23a2b;color:#fff;padding:15px;text-align:center}
+    header img{width:120px;height:auto;margin-bottom:10px}
+
+    /* ===== MENU ===== */
+    nav{background:#111;position:sticky;top:0;z-index:1000}
+    .nav-container{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:10px 20px}
+    .logo{display:flex;align-items:center;gap:8px;color:#fff;font-weight:800;font-size:18px;text-transform:uppercase}
+    .logo img{width:32px;height:32px}
+    .nav-links{display:flex;gap:20px}
+    .nav-links a{color:#fff;text-decoration:none;font-weight:600;transition:.3s}
+    .nav-links a:hover{color:#e23a2b}
+    .menu-btn{display:none;font-size:24px;color:#fff;cursor:pointer;background:none;border:none}
+    @media(max-width:768px){
+      .nav-links{display:none;flex-direction:column;background:#111;position:absolute;top:60px;left:0;width:100%;padding:20px 0}
+      .nav-links.show{display:flex}
+      .menu-btn{display:block}
+    }
+
+    /* ===== SEÇÕES ===== */
+    section{max-width:1000px;margin:30px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+    section h2{color:#e23a2b}
+    footer{background:#111;color:#fff;text-align:center;padding:15px;margin-top:30px}
+    #forum{display:none}
+
+    /* ===== FORM ===== */
+    input,button,textarea{margin:5px 0;padding:8px;width:100%;box-sizing:border-box;font-family:inherit}
+    button{cursor:pointer;background:#e23a2b;color:#fff;border:none;border-radius:4px;font-weight:600}
+    button:hover{background:#c21f1f}
+    textarea{resize:none}
+
+    /* Upload customizado */
+    .file-input{display:none}
+    .file-label{display:inline-block;padding:8px 12px;background:#e23a2b;color:#fff;border-radius:4px;cursor:pointer;font-weight:600}
+    .file-label:hover{background:#c21f1f}
+
+    /* ===== CHAT / FEEDBACK ===== */
+    .chat-box,.fb-box{border:1px solid #ccc;padding:10px;height:250px;overflow-y:auto;margin-bottom:10px;background:#f9f9f9;display:flex;flex-direction:column;gap:10px}
+    .msg,.fb{max-width:80%;padding:8px 12px;border-radius:15px;word-wrap:break-word;font-size:14px;position:relative}
+    .msg.me{align-self:flex-end;background:#e23a2b;color:#fff;border-bottom-right-radius:2px}
+    .msg.other{align-self:flex-start;background:#ddd;color:#111;border-bottom-left-radius:2px}
+    .fb{background:#fff;border:1px solid #ddd}
+    .fb .stars{color:gold}
+    .stars span{font-size:22px;cursor:pointer;color:#ccc}
+    .stars .active{color:gold}
+    .delete-btn{position:absolute;top:2px;right:-25px;background:none;border:none;cursor:pointer;color:#777;font-size:16px}
+    .delete-btn:hover{color:#e23a2b}
+
+    /* ===== PERFIL ===== */
+    .profile{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+    .profile img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+    .pw-wrap{display:flex;align-items:center}
+    .pw-wrap input{flex:1}
+    .pw-wrap button{width:auto;padding:5px 10px;background:#777}
+    .pw-wrap button:hover{background:#555}
+    .admin-badge{color:gold;margin-left:5px}
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXl7cN1mW82C_Eh3kSs1vUnzhi5o3aYcTg7qYIjst-eFL6Ly8U-_IYsn8&s=10" alt="Movimento Tricolor">
+    <h1>Torcida Movimento Tricolor - T.M.T.</h1>
+    <p>Torcida do São Paulo FC</p>
+  </header>
+
+  <!-- Menu -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXl7cN1mW82C_Eh3kSs1vUnzhi5o3aYcTg7qYIjst-eFL6Ly8U-_IYsn8&s=10" alt="logo">T.M.T.</div>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#inicio" onclick="mostrarSite()">Início</a>
+        <a href="#sobre" onclick="mostrarSite()">Sobre</a>
+        <a href="#missao" onclick="mostrarSite()">Missão</a>
+        <a href="#eventos" onclick="mostrarSite()">Eventos</a>
+        <a href="#contato" onclick="mostrarSite()">Contato</a>
+        <a href="#forum" onclick="mostrarForum()">Fórum</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal -->
+  <section id="site">
+    <h2 id="inicio">Início</h2>
+    <p>O site representa o Movimento Tricolor (T.M.T.), uma torcida do São Paulo Futebol Clube baseada em Jacareí, São Paulo. Ele é organizado por Rafael Souza e foi fundado em 30 de setembro de 2018. O objetivo principal do movimento é reunir torcedores para apoiar o time com paixão, organização e respeito, promovendo encontros, caravanas e ações sociais na região.</p>
+
+    <p>O site é estruturado de forma clara e intuitiva. Na parte superior, há um cabeçalho que inclui o logotipo da torcida, o nome do movimento, informações sobre sua fundação e localização, além de menus de navegação. O menu principal leva a seções como Sobre, Missão, Eventos, Galeria e Contato...</p>
+
+    <h2 id="sobre">Sobre</h2>
+    <p>O movimento foi fundado para reunir torcedores do São Paulo FC em Jacareí, fortalecer a união e promover o respeito entre os membros.</p>
+
+    <h2 id="missao">Missão</h2>
+    <p>A missão do Movimento Tricolor é representar o São Paulo FC na região, integrar torcedores e realizar ações que fortaleçam a imagem do clube e da torcida.</p>
+
+    <h2 id="eventos">Eventos</h2>
+    <p>Incluem encontros mensais e caravanas para jogos, com datas divulgadas nas redes sociais.</p>
+
+    <h2 id="contato">Contato</h2>
+    <ul>
+      <li><a href="https://www.facebook.com/torcidamovimentotricolor/" target="_blank">Facebook</a></li>
+      <li><a href="https://www.instagram.com/torcida_movimento_tricolor/" target="_blank">Instagram</a></li>
+      <li><a href="https://m.youtube.com/@torcida_movimento_tricolor" target="_blank">YouTube</a></li>
+    </ul>
+  </section>
+
+  <!-- Fórum -->
+  <section id="forum">
+    <h2>Fórum SPFC</h2>
+    <div id="auth">
+      <h3>Cadastro / Login</h3>
+      <input type="text" id="username" placeholder="Usuário">
+      <label class="file-label" for="avatarFile">📷 Escolha sua foto</label>
+      <input type="file" id="avatarFile" class="file-input" accept="image/*">
+      <div class="pw-wrap">
+        <input type="password" id="password" placeholder="Senha">
+        <button type="button" onclick="togglePassword()">👁</button>
+      </div>
+      <input type="text" id="adminCode" placeholder="Código (somente fundador)">
+      <button onclick="register()">Cadastrar</button>
+      <button onclick="login()">Entrar</button>
+      <p id="auth-msg"></p>
+    </div>
+
+    <div id="forum-area" class="hidden">
+      <div class="profile">
+        <img id="user-avatar" src="https://via.placeholder.com/32" alt="avatar">
+        <strong id="user-name"></strong><span id="admin-badge"></span>
+        <button onclick="logout()">Sair</button>
+      </div>
+
+      <h3>Chat</h3>
+      <div class="chat-box" id="chat"></div>
+      <textarea id="chat-msg" placeholder="Digite sua mensagem"></textarea>
+      <button onclick="sendMsg()">Enviar</button>
+
+      <h3>Feedback</h3>
+      <div class="stars" id="stars"></div>
+      <textarea id="fb-msg" placeholder="Deixe seu feedback"></textarea>
+      <button onclick="sendFb()">Enviar Feedback</button>
+      <div class="fb-box" id="feedbacks"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Torcida Movimento Tricolor - Jacareí</p>
+  </footer>
+
+  <script>
+    function toggleMenu(){document.getElementById('nav-links').classList.toggle('show');}
+    function mostrarForum(){document.getElementById('site').style.display='none';document.getElementById('forum').style.display='block';renderChat();renderFeedbacks();}
+    function mostrarSite(){document.getElementById('site').style.display='block';document.getElementById('forum').style.display='none';}
+
+    const USERS_KEY='users';const SESSION_KEY='session';const CHAT_KEY='chat';const FB_KEY='feedbacks';
+    let users=JSON.parse(localStorage.getItem(USERS_KEY)||'{}');
+    let session=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
+    let chat=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]');
+    let feedbacks=JSON.parse(localStorage.getItem(FB_KEY)||'[]');
+
+    function updateAuthUI(){
+      if(session){
+        document.getElementById('auth').classList.add('hidden');
+        document.getElementById('forum-area').classList.remove('hidden');
+        document.getElementById('user-name').textContent=session.username;
+        document.getElementById('user-avatar').src=session.avatar||"https://via.placeholder.com/40";
+        document.getElementById('admin-badge').textContent=session.admin?'✔️ Admin':'';
+      }else{
+        document.getElementById('auth').classList.remove('hidden');
+        document.getElementById('forum-area').classList.add('hidden');
+      }
+    }updateAuthUI();
+
+    function readFileAsDataURL(file,cb){const reader=new FileReader();reader.onload=()=>cb(reader.result);reader.readAsDataURL(file);}
+
+    function register(){
+      const u=document.getElementById('username').value.trim();
+      const p=document.getElementById('password').value;
+      const file=document.getElementById('avatarFile').files[0];
+      const code=document.getElementById('adminCode').value.trim();
+      if(!u||!p) return alert('Preencha usuário e senha!');
+      if(users[u]) return alert('Usuário já existe!');
+      const isAdmin=(code==="8123");
+      const saveUser=(avatar)=>{users[u]={password:p,avatar:avatar,admin:isAdmin};localStorage.setItem(USERS_KEY,JSON.stringify(users));alert('Cadastro feito! Agora entre.');};
+      if(file){readFileAsDataURL(file,saveUser);}else{saveUser("https://via.placeholder.com/40");}
+    }
+
+    function login(){
+      const u=document.getElementById('username').value.trim();
+      const p=document.getElementById('password').value;
+      if(users[u]&&users[u].password===p){
+        session={username:u,avatar:users[u].avatar,admin:users[u].admin};
+        localStorage.setItem(SESSION_KEY,JSON.stringify(session));
+        updateAuthUI();renderChat();renderFeedbacks();
+      }else alert('Usuário ou senha inválidos');
+    }
+
+    function logout(){
+      if(confirm("Deseja sair?")){
+        localStorage.removeItem(SESSION_KEY);
+        session=null;updateAuthUI();mostrarSite();
+      }
+    }
+    function togglePassword(){const f=document.getElementById('password');f.type=f.type==='password'?'text':'password';}
+    function agora(){const d=new Date();return d.toLocaleDateString('pt-BR')+" "+d.toLocaleTimeString('pt-BR');}
+
+    function sendMsg(){
+      if(!session) return alert("Faça login para participar!");
+      const msg=document.getElementById('chat-msg').value.trim();
+      if(!msg) return;
+      chat.push({user:session.username,text:msg,time:agora(),avatar:session.avatar,admin:session.admin});
+      localStorage.setItem(CHAT_KEY,JSON.stringify(chat));
+      document.getElementById('chat-msg').value='';renderChat();
+    }
+
+    function renderChat(){
+      const box=document.getElementById('chat');if(!box) return;box.innerHTML='';
+      chat.forEach((m,i)=>{
+        const me=(session&&m.user===session.username);
+        const canDelete=me||(session&&session.admin);
+        const d=document.createElement('div');
+        d.className='msg '+(me?'me':'other');
+        d.innerHTML=`<small><em>${m.time}</em></small><br><strong>${m.user}${m.admin?' ✔️':''}:</strong> ${m.text}`;
+        if(canDelete){const del=document.createElement('button');del.className='delete-btn';del.innerHTML='🗑';del.onclick=()=>{if(confirm("Apagar esta mensagem?")){chat.splice(i,1);localStorage.setItem(CHAT_KEY,JSON.stringify(chat));renderChat();}};d.appendChild(del);}
+        box.appendChild(d);
+      });box.scrollTop=box.scrollHeight;
+    }
+
+    function buildStars(){const c=document.getElementById('stars');for(let i=1;i<=5;i++){const s=document.createElement('span');s.innerHTML='★';s.onclick=()=>setRating(i);c.appendChild(s);}}
+    let rating=0;function setRating(v){rating=v;document.querySelectorAll('#stars span').forEach((s,i)=>s.classList.toggle('active',i<v));}buildStars();
+
+    function sendFb(){
+      if(!session) return alert("Faça login para enviar feedback!");
+      const msg=document.getElementById('fb-msg').value.trim();
+      if(!rating||!msg) return alert('Dê uma nota e escreva algo.');
+      feedbacks.push({user:session.username,text:msg,stars:rating,time:agora(),avatar:session.avatar,admin:session.admin});
+      localStorage.setItem(FB_KEY,JSON.stringify(feedbacks));
+      document.getElementById('fb-msg').value='';setRating(0);renderFeedbacks();
+    }
+
+    function renderFeedbacks(){
+      const box=document.getElementById('feedbacks');if(!box) return;box.innerHTML='';
+      feedbacks.forEach((f,i)=>{
+        const canDelete=(session&&f.user===session.username)||(session&&session.admin);
+        const d=document.createElement('div');d.className='fb';
+        d.innerHTML=`<div><strong>${f.user}${f.admin?' ✔️':''}</strong> - <span class="stars">${'★'.repeat(f.stars)}</span><br><em>${f.time}</em><br>${f.text}</div>`;
+        if(canDelete){const del=document.createElement('button');del.className='delete-btn';del.innerHTML='🗑';del.onclick=()=>{if(confirm("Apagar este feedback?")){feedbacks.splice(i,1);localStorage.setItem(FB_KEY,JSON.stringify(feedbacks));renderFeedbacks();}};d.appendChild(del);}
+        box.appendChild(d);
+      });box.scrollTop=box.scrollHeight;
+    }
+  </script>
+</body>
+  </html>
